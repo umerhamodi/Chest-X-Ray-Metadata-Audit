@@ -1,0 +1,21 @@
+{
+  "name": "Chest X-Ray Metadata",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Chest X-Ray Metadata",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.cwd": "${workspaceFolder}"
+      }
+    }
+  },
+  "postAttachCommand": "bash codespaces-start.sh"
+}

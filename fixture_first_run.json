@@ -1,0 +1,62 @@
+{
+  "batch": {
+    "read": 9,
+    "inserted": 7,
+    "updated": 0,
+    "unchanged": 0,
+    "rejected": 2
+  },
+  "warehouse": {
+    "counts": {
+      "patients": 6,
+      "images": 7,
+      "image_labels": 8,
+      "quarantine": 2
+    },
+    "splits": [
+      {
+        "split": "test",
+        "patients": 1,
+        "images": 1
+      },
+      {
+        "split": "train",
+        "patients": 5,
+        "images": 6
+      }
+    ],
+    "labels": [
+      {
+        "split": "test",
+        "label": "Cardiomegaly",
+        "images": 1
+      },
+      {
+        "split": "train",
+        "label": "Atelectasis",
+        "images": 1
+      },
+      {
+        "split": "train",
+        "label": "Effusion",
+        "images": 2
+      },
+      {
+        "split": "train",
+        "label": "Mass",
+        "images": 1
+      },
+      {
+        "split": "train",
+        "label": "No Finding",
+        "images": 2
+      },
+      {
+        "split": "train",
+        "label": "Nodule",
+        "images": 1
+      }
+    ],
+    "orphan_rows": 0
+  }
+}

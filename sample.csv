@@ -1,0 +1,11 @@
+Image Index,Patient ID,Finding Labels
+demo01.png,1,Atelectasis|Effusion
+demo02.png,1,No Finding
+demo03.png,2,Effusion
+demo04.png,3,Mass
+demo05.png,4,Nodule
+demo06.png,5,No Finding
+demo07.png,10,Cardiomegaly
+demo07.png,99,Mass
+broken.png,,Effusion
+

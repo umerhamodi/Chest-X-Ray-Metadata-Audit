@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b30"><title>Chest X-Ray Metadata Audit</title>
+  <link rel="stylesheet" href="app.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="brand" href="/"><span class="signal" aria-hidden="true">+</span> METADATA LAB</a><span class="mast-tag">PIPELINE OBSERVABILITY • CASE STUDY 01</span></div></header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">MEDICAL IMAGING DATA ENGINEERING</p><h1>Chest X-ray<br>metadata audit<span>.</span></h1><p class="lede">Review an auditable ingestion run, check patient-level splits, and trace rejected records before a dataset reaches model training.</p></div>
+    <aside class="run-card"><p class="eyebrow">WORKSPACE</p><div class="state"><span></span> Synthetic dataset</div><p>Seeded sample. No medical images or real patient records.</p><div class="commands"><button data-action="replay" class="primary">Replay batch</button><button data-action="load">Load sample</button><button data-action="reset">Reset</button></div><p id="status" role="status" class="status">Reading warehouse…</p></aside>
+  </section>
+  <noscript>This dashboard needs JavaScript to read the local pipeline results. The Python CLI remains available.</noscript>
+  <section class="metrics" aria-label="Warehouse metrics">
+    <article><span>UNIQUE PATIENTS</span><strong id="patients">—</strong><small>Deterministic split assignment</small></article>
+    <article><span>IMAGE RECORDS</span><strong id="images">—</strong><small>Unique metadata keys</small></article>
+    <article><span>LABEL RELATIONSHIPS</span><strong id="labels">—</strong><small>Normalized image–label pairs</small></article>
+    <article class="attention"><span>QUARANTINED</span><strong id="rejected">—</strong><small>Unique rejected records</small></article>
+  </section>
+  <section class="analysis">
+    <article class="panel split-card"><div class="panel-heading"><div><p class="eyebrow">01 / DATA PARTITION</p><h2>Patient-disjoint splits</h2></div><span id="integrity" class="tag">Checking…</span></div><div id="splits"></div><p class="note">Allocation is approximately 70 / 15 / 15 by patient hash. Assignments remain stable across batches.</p></article>
+    <article class="panel label-card"><div class="panel-heading"><div><p class="eyebrow">02 / LABEL COVERAGE</p><h2>Finding distribution</h2></div><label class="note">Split <select id="split-filter"><option value="all">All splits</option><option value="train">Train</option><option value="validation">Validation</option><option value="test">Test</option></select></label></div><div id="finding-bars"></div><p class="note">One image may contribute to multiple findings.</p></article>
+    <article class="panel"><div class="panel-heading"><div><p class="eyebrow">03 / VALIDATION</p><h2>Quarantine reasons</h2></div><a class="export" href="/api/labels.csv">Export label report ↗</a></div><div id="reject-reasons"></div></article>
+    <article class="panel"><div class="panel-heading"><div><p class="eyebrow">04 / REPRODUCIBILITY</p><h2>Run log</h2></div><span class="tag muted">LAST 10 RUNS</span></div><div class="table-wrap"><table><thead><tr><th>Run</th><th>Read</th><th>New</th><th>Updated</th><th>Same</th><th>Rejected</th></tr></thead><tbody id="history"></tbody></table></div></article>
+  </section>
+  <footer><strong>Research workflow demo.</strong> The checks cover metadata integrity, not diagnosis or clinical readiness. Runs are reset when the server stops.</footer>
+</main>
+</body>
+</html>
